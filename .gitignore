@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Runtime user settings written next to the exe
+plc-ip.txt
+Olcumler/
+
+# WebView2 user-data (if it ever lands here)
+*.WebView2/
