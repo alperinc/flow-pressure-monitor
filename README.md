@@ -6,7 +6,8 @@ Uygulamanın çekirdeği (PLC haberleşmesi) eskiden beri C# WinForms. Arayüzü
 
 ## Ekran görüntüsü
 
-`docs/arayuz.png` — (kendi ekran görüntünü buraya koyabilirsin)
+<img width="1899" height="918" alt="arayuz" src="https://github.com/user-attachments/assets/1634e86b-77f9-4a23-aaa0-957352359c8e" />
+
 
 ## Ne yapıyor
 
