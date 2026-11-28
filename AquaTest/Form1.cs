@@ -195,7 +195,7 @@ public class Form1 : Form
 		autoTimer = new Timer { Interval = 3000 };
 		autoTimer.Tick += AutoTimer_Tick;
 		ApplyBrandIcon();
-		InitNovaUI();
+		InitWebUI();
 	}
 
 	private static string IpConfigPath => Path.Combine(Application.StartupPath, "plc-ip.txt");
@@ -311,8 +311,8 @@ public class Form1 : Form
 		}
 	}
 
-	// ---- Nova (WebView2) skin: fills the window, feeds off the same PLC data ----
-	private async void InitNovaUI()
+	// ---- Web (WebView2) skin: fills the window, feeds off the same PLC data ----
+	private async void InitWebUI()
 	{
 		try
 		{
@@ -340,7 +340,7 @@ public class Form1 : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(this, "Nova arayüzü başlatılamadı (WebView2 Runtime yüklü mü?).\n\n" + ex.Message, "AquaTest", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			MessageBox.Show(this, "Arayüz başlatılamadı (WebView2 Runtime yüklü mü?).\n\n" + ex.Message, "AquaTest", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 	}
 
@@ -352,7 +352,27 @@ public class Form1 : Form
 			return "<h2 style='font-family:sans-serif'>aquatest.html gömülü kaynağı bulunamadı.</h2>";
 		}
 		using StreamReader reader = new StreamReader(stream);
-		return reader.ReadToEnd();
+		return InlineAssets(reader.ReadToEnd());
+	}
+
+	// The page stays a single document: {{asset:name}} placeholders are replaced with
+	// data URIs built from the embedded logo and font files (AquaTest/assets).
+	private static string InlineAssets(string html)
+	{
+		Assembly asm = Assembly.GetExecutingAssembly();
+		foreach (string name in new[] { "crest.png", "michroma-400.woff2", "rajdhani-600.woff2", "rajdhani-700.woff2" })
+		{
+			using Stream asset = asm.GetManifestResourceStream("assets/" + name);
+			if (asset == null)
+			{
+				continue;
+			}
+			using MemoryStream buffer = new MemoryStream();
+			asset.CopyTo(buffer);
+			string mime = name.EndsWith(".png", StringComparison.Ordinal) ? "image/png" : "font/woff2";
+			html = html.Replace("{{asset:" + name + "}}", "data:" + mime + ";base64," + Convert.ToBase64String(buffer.ToArray()));
+		}
+		return html;
 	}
 
 	private static string Inv(double v)

@@ -20,6 +20,8 @@
   <ItemGroup>
     <None Remove="AquaTest\aquatest.html" />
     <EmbeddedResource Include="AquaTest\aquatest.html" LogicalName="aquatest.html" />
+    <None Remove="AquaTest\assets\**" />
+    <EmbeddedResource Include="AquaTest\assets\*.*" LogicalName="assets/%(Filename)%(Extension)" />
     <None Remove="Favicon\favicon.ico" />
     <EmbeddedResource Include="Favicon\favicon.ico" LogicalName="favicon.ico" />
   </ItemGroup>
